@@ -1,0 +1,27 @@
+
+# Original and sampled datasets
+data/
+
+# Private manual assessment records
+assessment/
+
+# SQLite database containing comment text
+sql/*.db
+sql/*.sqlite
+sql/*.sqlite3
+
+# Power BI file may contain embedded assessment data
+dashboard/*.pbix
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environment and system files
+.env
+.DS_Store
+Thumbs.db
+notebooks/

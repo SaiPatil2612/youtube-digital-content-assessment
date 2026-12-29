@@ -1,0 +1,37 @@
+
+UCI YOUTUBE SPAM COLLECTION - DATA QUALITY NOTES
+
+Dataset:
+YouTube Spam Collection
+
+Source:
+UCI Machine Learning Repository
+https://archive.ics.uci.edu/dataset/380/youtube+spam+collection
+
+Total CSV files: 5
+Total records: 1,956
+Spam records: 1,005
+Ham records: 951
+
+DATA QUALITY FINDING
+
+File: Youtube04-Eminem.csv
+
+Total records: 448
+Missing DATE values: 245
+Missing DATE percentage: 54.69%
+Missing CONTENT values: 0
+
+VERIFICATION:
+The original CSV was inspected using Python's CSV reader.
+The 245 missing DATE fields were confirmed to be genuinely blank.
+
+DECISION:
+1. Preserve all original records.
+2. Do not invent missing dates.
+3. Do not delete records because of missing dates.
+4. Exclude missing dates from date-based analysis.
+5. Document this limitation in the final report.
+
+NOTE:
+Original dataset files remain unchanged.
