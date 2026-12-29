@@ -58,4 +58,10 @@ a channel or account.
 - [x] Vulgar Language Policy overview reviewed.
 - [x] Main assessment factors documented.
 - [x] Relevance to comment assessment identified.
-- [ ] Combined assessment guide to be prepared.
+- [x] Independent educational assessment guide prepared.
+- [x] Manual assessment of the selected 200 comments completed.
+- [x] Quality review completed for 110 of 200 records.
+- [x] SQL and Python analysis completed.
+- [x] Final project report completed.
+
+**Review limitation:** The project was assessed by one reviewer with AI-assisted recommendations. An individual second-pass review was documented for 110 records; the remaining 90 did not receive an individual second-pass review. No independent second-reviewer agreement or inter-rater reliability was measured.

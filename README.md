@@ -1,37 +1,25 @@
 # YouTube Digital Content Assessment & Safety Analysis
 
-An independent educational portfolio project exploring digital content assessment, online safety signals, policy-based review, and data analysis using publicly available YouTube comment research datasets.
+## Project Overview
+
+This independent educational portfolio project explores digital content assessment and safety analysis using publicly available YouTube comment research datasets.
 
 **Project type:** Independent educational portfolio project  
 **Assessment sample:** 200 comments  
-**Datasets:** ALYT and UCI YouTube Spam Collection  
-**Tools:** Python, SQL, SQLite, Excel, Power BI, Google Colab
-
----
-
-## Dashboard Preview
-
-### Assessment Overview
-
-![Assessment Overview](images/01_Assessment_Overview.png)
-
-### Review Prioritization
-
-![Review Prioritization](images/02_Review_Prioritization.png)
-
----
+**Datasets:** ALYT and UCI YouTube Spam Collection
 
 ## Project Objectives
 
 - Examine publicly available YouTube comment research datasets.
-- Inspect data structure, research labels, missing values, and data quality.
+- Inspect data structure, labels, missing values, and data quality.
 - Develop a documented educational content assessment framework.
 - Assess a selected sample of 200 comments.
 - Record assessment reasons, confidence levels, and further-review requirements.
-- Analyze assessment outcomes using SQL and Python.
-- Build interactive Power BI dashboards to communicate findings.
+- Analyze results using SQL and Python.
+- Develop an interactive Power BI dashboard.
+- Communicate findings through visualizations and a structured report.
 
-## Dataset Sources
+## Datasets
 
 ### ALYT Dataset
 
@@ -47,11 +35,11 @@ An independent educational portfolio project exploring digital content assessmen
 - Selected sample: 80
 - License: CC BY 4.0
 
-The selected sample is not representative of all YouTube comments. The two datasets have different research purposes and original label systems.
+**Data attribution and licensing:** The UCI dataset is distributed under CC BY 4.0. Consult the original ALYT repository for its applicable license and reuse conditions.
 
 ## Assessment Framework
 
-The project uses six independently defined educational assessment categories:
+The project uses six independently defined assessment categories:
 
 1. Potential Spam
 2. Potential Harassment
@@ -60,13 +48,20 @@ The project uses six independently defined educational assessment categories:
 5. No Identified Concern
 6. Needs More Context
 
-Each assessed record includes an assessment reason, policy reference, confidence level, and further-review status.
+Each record includes:
 
-These categories are not official YouTube enforcement classifications.
+- Assessment category
+- Assessment reason
+- Relevant policy reference
+- Confidence level
+- Further-review status
+- Review notes
+
+These categories are independently developed educational labels and are not official YouTube enforcement classifications.
 
 ## Assessment Results
 
-| Assessment category | Count | Percentage |
+| Assessment Category | Count | Percentage |
 |---|---:|---:|
 | No Identified Concern | 142 | 71% |
 | Potential Spam | 20 | 10% |
@@ -76,70 +71,49 @@ These categories are not official YouTube enforcement classifications.
 | Potential Hate Speech | 0 | 0% |
 | **Total** | **200** | **100%** |
 
-**Confidence distribution:** High 115, Medium 74, Low 11.
+### Confidence Distribution
 
-**Further review required:** 65 records.
+- High: 115
+- Medium: 74
+- Low: 11
 
-These results describe only the selected sample and do not represent YouTube-wide content statistics.
+### Further Review
+
+- Further review required: 65 records
+- No further review indicated: 135 records
 
 ## Power BI Dashboard
 
-Two interactive dashboard pages were developed and tested.
+The project includes a two-page interactive Power BI dashboard developed to communicate assessment findings and support review prioritization.
 
-### 1. Assessment Overview
+### Page 1: Assessment Overview
 
-- Total assessed comments
-- No Identified Concern
-- Further-review count
-- Low-confidence assessments
+The overview page presents:
+
+- Summary KPI cards
 - Assessment category distribution
-- Confidence distribution
-- Further-review status distribution
-- Assessment category comparison by dataset
+- Assessment categories by dataset
+- Confidence-level distribution
+- Further-review distribution
 
-### 2. Review Prioritization
+![Assessment Overview](images/01_Assessment_Overview.png)
 
-- Low-confidence cases KPI
-- Further-review required KPI
-- Further-review distribution by assessment category
-- Confidence distribution of records requiring further review
-- Assessment details table
-- Interactive filters for dataset, assessment category, and confidence level
+### Page 2: Review Prioritization
 
-The Power BI file is retained locally and is not included in this public-facing repository version because it may contain underlying assessment records.
+The review-prioritization page presents:
 
-## SQL Analysis
-
-The project includes two SQL scripts containing ten analytical queries.
-
-**Basic analysis:**
-- Assessment category counts
-- Assessment category percentages
-- Category distribution by dataset
 - Further-review summary
-- Confidence distribution
-
-**Advanced analysis:**
 - Further-review rate by dataset
-- Confidence by assessment category
-- Low-confidence cases requiring further review
-- Category percentages within each dataset
-- Percentage-total validation
+- Review-prioritization table
+- Dataset slicer
+- Assessment category slicer
+- Confidence-level slicer
 
-## Python Analysis and Visualizations
+The slicers allow users to interactively filter the assessment results.
 
-Python, Pandas, and Matplotlib were used for data analysis and visualization.
+![Review Prioritization](images/02_Review_Prioritization.png)
 
-Eight analytical charts are included in the `images/` folder:
-
-1. Assessment category distribution
-2. Assessment categories by dataset
-3. Confidence level distribution
-4. Further-review distribution
-5. Further-review rate by dataset
-6. Category percentages by dataset
-7. Confidence by category
-8. Further-review by category
+**Note:** The Power BI `.pbix` file is maintained locally and is not included in the public GitHub repository.
 
 ## Technologies Used
 
@@ -149,64 +123,112 @@ Eight analytical charts are included in the `images/` folder:
 - SQL
 - SQLite
 - Microsoft Excel
-- Power BI
 - Google Colab
-- Git and GitHub
+- Microsoft Power BI
 
-## Public Repository Structure
+## Project Structure
 
 ```text
 YouTube_Digital_Content_Assessment/
+│
 ├── README.md
-├── .gitignore
+│
+├── data/                         # Original datasets (excluded from GitHub)
+│
 ├── documentation/
 │   ├── Dataset_Inventory_and_Data_Dictionary.md
 │   ├── Manual_Assessment_Guide.md
 │   ├── Sampling_Methodology.md
 │   ├── UCI_Data_Quality_Notes.txt
-│   └── YouTube_Policy_Notes/
-├── images/
-│   ├── 01_Assessment_Overview.png
-│   ├── 02_Review_Prioritization.png
-│   └── 01–08 analytical charts
+│   ├── YouTube_Harassment_Cyberbullying_Notes.md
+│   ├── YouTube_Hate_Speech_Notes.md
+│   ├── YouTube_Spam_Policy_Notes.md
+│   └── YouTube_Vulgar_Language_Notes.md
+│
+├── assessment/                   # Private assessment files
+│
+├── notebooks/                    # Analysis notebook (excluded from GitHub)
+│
+├── sql/
+│   ├── content_assessment_analysis.sql
+│   └── advanced_content_analysis.sql
+│
+├── dashboard/
+│   └── YouTube_Content_Assessment_Dashboard.pbix
+│       # Local file; excluded from GitHub
+│
 ├── reports/
 │   └── YouTube_Digital_Content_Assessment_Report.md
-└── sql/
-    ├── content_assessment_analysis.sql
-    └── advanced_content_analysis.sql
+│
+└── images/
+    ├── 01_assessment_category_distribution.png
+    ├── 02_assessment_categories_by_dataset.png
+    ├── 03_confidence_level_distribution.png
+    ├── 04_further_review_distribution.png
+    ├── 05_further_review_rate_by_dataset.png
+    ├── 06_category_percentages_by_dataset.png
+    ├── 07_confidence_by_category.png
+    ├── 08_further_review_by_category.png
+    ├── 01_Assessment_Overview.png
+    └── 02_Review_Prioritization.png
 ```
+
+Original datasets, private assessment records, the analysis notebook, SQLite database, and Power BI file are maintained locally and excluded from the public repository.
 
 ## Key Deliverables
 
 - Dataset inventory and data dictionary
-- Sampling methodology
-- Manual assessment guide
-- YouTube policy research notes
-- Basic and advanced SQL analysis scripts
-- Eight Python analytical visualizations
-- Two-page interactive Power BI dashboard (retained locally)
+- Sampling methodology documentation
+- Manual content assessment guide
+- Official YouTube policy research notes
+- Completed assessment workbook (maintained locally)
+- SQLite assessment database (maintained locally)
+- Basic SQL analysis queries
+- Advanced SQL analysis queries
+- Python analysis notebook (maintained locally)
+- Eight analytical visualizations
+- Two Power BI dashboard pages
+- Dashboard screenshots
 - Detailed project report
 
-## Limitations and Quality Assurance
+## Limitations
 
-- The sample is not representative of all YouTube comments.
+- The sample contains 200 selected comments and is not representative of all YouTube comments or the original datasets.
+- The sampling approach intentionally balances selected label groups and source files; results should not be interpreted as population estimates.
 - Assessment was conducted by one reviewer with AI-assisted recommendations.
 - An individual second-pass quality review was documented for 110 of 200 records.
 - The remaining 90 records did not receive an individual second-pass review.
 - No independent second-reviewer agreement or inter-rater reliability measurement was available.
-- Some assessments require additional context.
-- The project categories are independently defined and are not official YouTube enforcement classifications.
+- Some assessment decisions require additional video or conversation context.
+- The assessment categories are not official YouTube enforcement categories.
 - A potential concern does not establish a confirmed policy violation.
-- The dashboard reflects the selected sample and the reviewer's recorded confidence, not independently validated accuracy.
+- The project does not represent professional YouTube moderation experience.
 
 ## Official Policy References
 
-- [YouTube Community Guidelines](https://www.youtube.com/howyoutubeworks/policies/community-guidelines/)
-- [Spam, deceptive practices and scams policies](https://support.google.com/youtube/answer/2801973)
-- [Harassment and cyberbullying policies](https://support.google.com/youtube/answer/2802268)
-- [Hate speech policies](https://support.google.com/youtube/answer/2801939)
-- [Vulgar language policies](https://support.google.com/youtube/answer/10072685)
+The assessment framework refers to publicly available YouTube policy resources:
+
+- Community Guidelines: https://www.youtube.com/howyoutubeworks/policies/community-guidelines/
+- Spam Policy: https://support.google.com/youtube/answer/2801973
+- Harassment and Cyberbullying: https://support.google.com/youtube/answer/2802268
+- Hate Speech: https://support.google.com/youtube/answer/2801939
+- Vulgar Language: https://support.google.com/youtube/answer/10072685
 
 ## Disclaimer
 
-This is an independent educational portfolio project using publicly available research datasets. It does not represent official YouTube moderation experience, internal YouTube systems, or official enforcement decisions. The project is intended to demonstrate research, analytical, documentation, and dashboard-development skills.
+This is an independent educational portfolio project using publicly available research datasets.
+
+It does not represent YouTube's internal moderation process, official enforcement decisions, internal systems, or professional YouTube moderation experience.
+
+The project demonstrates skills in:
+
+- Digital content assessment
+- Policy research and interpretation
+- Data quality inspection
+- Structured documentation
+- Manual review and confidence recording
+- SQL querying and analysis
+- Python data analysis
+- Data visualization
+- Power BI dashboard development
+- Analytical reporting

@@ -4,18 +4,15 @@
 
 ### 1.1 Primary Dataset: ALYT
 
-**Dataset source:**  
+**Source:**
 https://github.com/thalesbertaglia/ALYT
 
-**Research paper:**  
+**Research paper:**
 https://aclanthology.org/2021.woah-1.20/
 
-| Dataset information | Details |
-|---|---|
-| Original records | 19,915 |
-| Total columns | 7 |
-| Selected project sample | 120 |
-| Missing values | 0 |
+- Total records: 19,915
+- Total columns: 7
+- Selected project sample: 120 comments
 
 #### Dataset Columns
 
@@ -35,42 +32,32 @@ https://aclanthology.org/2021.woah-1.20/
 - Label 4: Uncertain
 - Labels 5–7: Abusive
 
-#### Normalised Annotation Mapping
+#### Normalised Mapping
 
-- -1: Non-abusive
-- 0: Uncertain
-- 1: Abusive
+- `-1`: Non-abusive
+- `0`: Uncertain
+- `1`: Abusive
 
-#### Data Validation Results
+#### Data Quality Findings
 
-- Total records inspected: 19,915
-- Missing values found: 0
+- Records inspected: 19,915
+- Missing values: 0
 - Records matching expected normalisation: 19,915
 - Label mismatches: 0
 
-The original ALYT labels were preserved. They were not treated as official YouTube enforcement decisions.
+The original labels and normalised labels were retained for research-data traceability.
 
----
+### 1.2 Supplementary Dataset: UCI YouTube Spam Collection
 
-## 2. Supplementary Dataset: UCI YouTube Spam Collection
-
-**Official dataset source:**  
+**Official source:**
 https://archive.ics.uci.edu/dataset/380/youtube+spam+collection
 
-**License:** Creative Commons Attribution 4.0 International (CC BY 4.0).
+- Total records: 1,956
+- Number of CSV files: 5
+- Selected project sample: 80 comments
+- License: CC BY 4.0
 
-**License information:**  
-https://creativecommons.org/licenses/by/4.0/
-
-| Dataset information | Details |
-|---|---|
-| Original records | 1,956 |
-| Number of CSV files | 5 |
-| Selected project sample | 80 |
-| Original spam records | 1,005 |
-| Original ham records | 951 |
-
-### 2.1 Original Dataset Files
+#### Source Files
 
 - Youtube01-Psy.csv
 - Youtube02-KatyPerry.csv
@@ -78,70 +65,75 @@ https://creativecommons.org/licenses/by/4.0/
 - Youtube04-Eminem.csv
 - Youtube05-Shakira.csv
 
-### 2.2 Dataset Columns
+#### Dataset Columns
 
 | Column | Description |
 |---|---|
 | COMMENT_ID | Comment identifier |
 | AUTHOR | Original author field |
 | DATE | Comment date |
-| CONTENT | Original comment text |
+| CONTENT | Comment text |
 | CLASS | Original spam classification |
 
-### 2.3 Original Label Mapping
+#### Original Labels
 
-- 0: Ham (non-spam)
-- 1: Spam
+- `0`: Ham (non-spam)
+- `1`: Spam
 
-### 2.4 Data Quality Findings
+#### Original Dataset Class Distribution
 
-- Total records inspected: 1,956
-- Missing CONTENT values: 0
-- Missing DATE values: 245
-- Missing DATE values were found in the Eminem dataset.
-- Original dataset files were preserved unchanged.
-- Missing dates were not artificially populated.
+- Total Spam: 1,005
+- Total Ham: 951
+- Total Records: 1,956
 
-### 2.5 UCI Dataset Sample Distribution
+## 2. Data Quality Findings
 
-The selected sample contains 80 records.
+### 2.1 ALYT
 
-Eight records were selected from each original file for each class:
+- 19,915 records inspected.
+- No missing values found.
+- No inconsistencies between original and normalised labels.
+- All 19,915 normalised labels matched the expected mapping.
 
-- 8 Ham records per source file.
-- 8 Spam records per source file.
+### 2.2 UCI YouTube Spam Collection
 
-| Source file | Selected Ham | Selected Spam | Total |
-|---|---:|---:|---:|
-| Youtube01-Psy.csv | 8 | 8 | 16 |
-| Youtube02-KatyPerry.csv | 8 | 8 | 16 |
-| Youtube03-LMFAO.csv | 8 | 8 | 16 |
-| Youtube04-Eminem.csv | 8 | 8 | 16 |
-| Youtube05-Shakira.csv | 8 | 8 | 16 |
-| **Total** | **40** | **40** | **80** |
+- 1,956 records inspected across five CSV files.
+- No missing comment-content values found.
+- 245 missing DATE values found in `Youtube04-Eminem.csv`.
+- The Eminem file contains 448 records.
+- Missing DATE percentage in that file: 54.69%.
+- Original CSV files were preserved unchanged.
 
----
+#### Handling Missing Dates
 
-## 3. Combined Project Sample
+The missing DATE values were not filled with invented dates or removed from the original dataset.
 
-The project uses a selected sample of 200 records from the two datasets.
+Records with missing dates were retained. Missing dates were excluded from date-based analysis where a valid date was required.
 
-| Dataset | Selected records |
-|---|---:|
-| ALYT | 120 |
-| UCI YouTube Spam Collection | 80 |
-| **Total** | **200** |
+The missing-date limitation was documented rather than treating the unavailable information as known.
 
-### 3.1 ALYT Sample Distribution
+## 3. Selected Project Sample
 
-| Original normalised label group | Selected records |
-|---|---:|
-| Non-abusive (-1) | 60 |
-| Uncertain (0) | 30 |
-| Abusive (1) | 30 |
-| **Total** | **120** |
+A separate sample of 200 records was selected for manual content assessment.
 
-### 3.2 UCI Sample Distribution
+| Dataset | Original records | Selected sample |
+|---|---:|---:|
+| ALYT | 19,915 | 120 |
+| UCI YouTube Spam Collection | 1,956 | 80 |
+| **Total** | **21,871** | **200** |
+
+### 3.1 ALYT Sample Allocation
+
+| Normalised label | Meaning | Selected records |
+|---|---|---:|
+| -1 | Non-abusive | 60 |
+| 0 | Uncertain | 30 |
+| 1 | Abusive | 30 |
+| **Total** | | **120** |
+
+### 3.2 UCI Sample Allocation
+
+Eight ham and eight spam records were selected from each of the five source files.
 
 | Original class | Selected records |
 |---|---:|
@@ -149,175 +141,106 @@ The project uses a selected sample of 200 records from the two datasets.
 | Spam (1) | 40 |
 | **Total** | **80** |
 
-### 3.3 Sampling Information
+### 3.3 Sampling Limitations
 
-- Total selected records: 200
-- Random seed: 42
-- Sampling was performed separately for each dataset.
-- ALYT sampling used its normalised label groups.
-- UCI sampling was balanced by source file and original class.
-- The original datasets and labels were preserved.
+- A fixed random seed of `42` was used for reproducible sampling.
+- ALYT was intentionally sampled using a 60/30/30 allocation across its normalised label groups.
+- UCI was intentionally balanced by selecting eight ham and eight spam records from each source file.
+- The allocations are not proportional to the original dataset distributions.
+- The sample is designed for educational assessment practice, not population-level statistical estimates.
+- The selected sample must not be interpreted as representative of all YouTube comments.
 
-The sampling design intentionally includes selected records from different label groups. It is not representative sampling of all YouTube comments or of the complete original datasets.
+## 4. Data Handling and Assessment Fields
 
----
+The project maintains a distinction between original research data and independently recorded project assessments.
 
-## 4. Data Quality and Validation Summary
+### 4.1 Original Dataset Information
 
-### 4.1 ALYT
+Original dataset information includes:
 
-- 19,915 original records inspected.
-- No missing values found.
-- Original and normalised label consistency verified.
-- 19,915 records matched the expected normalisation.
-- Zero label mismatches identified.
+- Source dataset
+- Source file
+- Original record identifier
+- Original comment text
+- Original research label
+- Available date and video information
 
-### 4.2 UCI YouTube Spam Collection
+### 4.2 Independent Assessment Information
 
-- 1,956 original records inspected.
-- Five original CSV files reviewed.
-- No missing comment-content values found.
-- 245 missing date values identified in the Eminem dataset.
-- Original files preserved unchanged.
-- Missing dates retained as missing values.
+Independent project assessment fields include:
 
-### 4.3 Selected Assessment Sample
+- Assessment category
+- Assessment reason
+- Policy reference
+- Confidence level
+- Further-review status
+- Review notes
+- Assessment status
 
-- 200 selected records.
-- 120 ALYT records.
-- 80 UCI records.
+Original dataset labels were retained unchanged.
+
+Independent assessment fields were recorded separately from original research labels.
+
+The project-created assessment categories are educational labels and are not official YouTube enforcement classifications.
+
+## 5. Data Quality and Validation Checks
+
+The project included the following checks:
+
+- Original dataset record counts inspected.
+- Dataset columns and data types reviewed.
+- Missing values checked.
+- ALYT label normalisation verified.
+- UCI source-file counts reviewed.
 - Duplicate sample identifiers checked.
-- Original dataset labels retained.
-- Assessment fields recorded separately from original research labels.
+- Original research labels retained.
+- Selected sample counts checked.
+- Required assessment fields checked.
+- Missing-date limitations documented.
 
-### 4.4 SQL Validation
+Original research annotations were not treated as official YouTube enforcement decisions.
 
-The selected assessment records were imported into SQLite.
+## 6. Important Project Limitations
 
-Validation confirmed:
-
-- 200 total records.
-- 120 ALYT records.
-- 80 UCI records.
-- Assessment category counts matched the assessment workbook.
-- Missing date values were preserved as SQL NULL values.
-- Ten analytical SQL queries executed successfully.
-
----
-
-## 5. Important Project Limitations
-
-- The original datasets are research resources and do not represent all YouTube comments.
-- Original research annotations are not official YouTube enforcement decisions.
-- The datasets have different research purposes and original annotation systems.
-- The two datasets were analysed separately.
-- The selected 200-record sample is not representative of YouTube-wide content.
-- Manual assessments used an independently developed educational methodology.
+- Research annotations are not official YouTube enforcement decisions.
+- The datasets do not represent all YouTube content.
+- The datasets have different collection methods and annotation systems.
+- The datasets were analysed separately.
+- The selected sample is deliberately stratified and is not population-representative.
+- Manual assessments use an independent educational methodology.
+- Some comments require additional video or conversation context.
 - The assessment was conducted by one reviewer with AI-assisted recommendations.
 - An individual second-pass quality review was documented for 110 of 200 records.
 - The remaining 90 records did not receive an individual second-pass review.
 - No independent second-reviewer agreement or inter-rater reliability measurement was available.
-- Some decisions require additional contextual information.
-- Project assessment categories are not official YouTube enforcement classifications.
-- A potential concern does not establish a confirmed policy violation.
-- Confidence levels represent the reviewer's recorded confidence, not independently validated assessment accuracy.
+- The ALYT license and reuse conditions must be checked in its original repository.
 
-### 5.1 Public Repository Privacy
+## 7. Project Completion Status
 
-The public-facing GitHub portfolio excludes:
-
-- Original datasets.
-- Selected raw comment records.
-- Manual assessment workbook.
-- SQLite database containing assessment records.
-- Jupyter notebooks containing analysis outputs.
-- Power BI project file containing underlying assessment data.
-
-The public repository contains documentation, SQL scripts, aggregate analytical visualizations, dashboard screenshots and the final project report.
-
----
-
-## 6. Project Completion Status
-
-| Project activity | Status |
+| Activity | Status |
 |---|---|
-| Dataset collection and inspection | Completed |
-| Dataset quality validation | Completed |
-| Sampling methodology | Completed |
-| Selection of 200 records | Completed |
-| Manual assessment framework | Completed |
-| Assessment of 200 selected records | Completed |
-| Policy research documentation | Completed |
-| Quality assurance documentation | Completed |
-| SQLite database development | Completed |
-| Basic SQL analysis | Completed |
-| Advanced SQL analysis | Completed |
-| Python data analysis | Completed |
-| Eight analytical visualizations | Completed |
-| Power BI dashboard development | Completed |
-| Power BI dashboard testing | Completed |
+| Original dataset inspection | Completed |
+| Dataset inventory and data dictionary | Completed |
+| Missing-value analysis | Completed |
+| ALYT label consistency validation | Completed |
+| Sampling of 120 ALYT records | Completed |
+| Sampling of 80 UCI records | Completed |
+| Sampling verification | Completed |
+| Official policy research | Completed |
+| Manual assessment guide | Completed |
+| Assessment of 200 selected comments | Completed |
+| Quality review of 110 records | Completed |
+| SQL analysis | Completed |
+| Python analysis and visualizations | Completed |
+| Power BI dashboard development and testing | Completed |
 | Final project report | Completed |
-| README documentation | Completed |
-| GitHub portfolio preparation | Completed |
 
----
+## 8. Data Attribution and Disclaimer
 
-## 7. Dataset Attribution and Licensing
+The ALYT dataset and UCI YouTube Spam Collection are research datasets obtained from their respective original sources.
 
-### 7.1 ALYT Dataset
+The UCI dataset is distributed under CC BY 4.0. Consult the original ALYT repository for its applicable license and reuse conditions.
 
-**Source repository:**  
-https://github.com/thalesbertaglia/ALYT
+This is an independent educational portfolio project. It does not represent YouTube's internal moderation process, official enforcement decisions, or professional YouTube moderation experience.
 
-**Research publication:**  
-https://aclanthology.org/2021.woah-1.20/
-
-The ALYT dataset is used as a publicly available research resource.
-
-The original dataset and research publication are attributed to their respective creators. Users should consult the original repository for the applicable dataset license and reuse conditions.
-
-This project does not claim ownership of the original dataset or its research annotations.
-
-### 7.2 UCI YouTube Spam Collection
-
-**Source:**  
-https://archive.ics.uci.edu/dataset/380/youtube+spam+collection
-
-**License:**  
-Creative Commons Attribution 4.0 International (CC BY 4.0).
-
-**License information:**  
-https://creativecommons.org/licenses/by/4.0/
-
-The UCI YouTube Spam Collection is attributed to its original dataset creators and the UCI Machine Learning Repository.
-
-Users reusing the dataset should follow the applicable attribution requirements of the CC BY 4.0 license.
-
-### 7.3 Project Attribution
-
-This project is an independent educational analysis of publicly available research datasets.
-
-The original dataset records, research labels and source materials are not presented as original work by the project author.
-
-The following are independent educational contributions of this project:
-
-- Dataset inspection and quality analysis.
-- Sampling methodology documentation.
-- Manual content assessment framework.
-- Assessment documentation and quality checks.
-- SQL analysis.
-- Python analysis and visualizations.
-- Power BI dashboard development.
-- Final analytical report.
-
----
-
-## 8. Final Disclaimer
-
-This project is an independent educational portfolio project using publicly available research datasets.
-
-It does not represent official YouTube moderation experience, YouTube internal systems, official enforcement decisions or official YouTube assessment classifications.
-
-The results describe only the selected 200-record sample and should not be interpreted as YouTube-wide content statistics.
-
-The project demonstrates research, data quality assessment, manual review methodology, SQL analysis, Python visualization, documentation and Power BI dashboard development.
+The project demonstrates dataset inspection, data quality analysis, sampling, structured content assessment, policy research, SQL, Python, and dashboard development.
